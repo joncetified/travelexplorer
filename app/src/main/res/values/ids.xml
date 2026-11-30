@@ -1,0 +1,6 @@
+<resources>
+    <item name="nav_explore" type="id" />
+    <item name="nav_saved" type="id" />
+    <item name="nav_trips" type="id" />
+    <item name="nav_account" type="id" />
+</resources>

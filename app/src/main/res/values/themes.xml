@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.TravelExplorer" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#245D50</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#B66435</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#F8F7F3</item>
+    </style>
+</resources>

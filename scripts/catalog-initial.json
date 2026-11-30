@@ -1,0 +1,104 @@
+[
+  {
+    "id": "raja-ampat",
+    "name": "Raja Ampat",
+    "region": "Papua Barat Daya",
+    "category": "Bahari",
+    "description": "Kepulauan dengan bentang karst dan kawasan laut yang menjadi daya tarik Papua Barat Daya. Mulai merencanakan akses melalui Sorong, lalu pilih pulau yang ingin dijelajahi.",
+    "highlights": [
+      "Bentang pulau karst",
+      "Wisata bahari",
+      "Perjalanan antarpulau"
+    ],
+    "tip": "Periksa akses kapal, cuaca, dan ketentuan kawasan dengan pengelola sebelum berangkat.",
+    "source": "https://www.indonesia.travel/id/id/travel-ideas/marine/raja-ampat-pristine-place-in-the-world",
+    "art": 0,
+    "status": "published",
+    "revision": 1
+  },
+  {
+    "id": "borobudur",
+    "name": "Candi Borobudur",
+    "region": "Magelang, Jawa Tengah",
+    "category": "Budaya",
+    "description": "Kompleks candi Buddha yang dikenal melalui stupa, relief, dan arsitektur berundaknya. Borobudur tercatat sebagai Warisan Dunia UNESCO.",
+    "highlights": [
+      "Arsitektur candi",
+      "Relief bersejarah",
+      "Warisan Dunia"
+    ],
+    "tip": "Akses naik bangunan dan kunjungan pelataran dapat memiliki aturan berbeda. Cek pengelola untuk tiket dan jam terkini.",
+    "source": "https://whc.unesco.org/en/list/592/",
+    "art": 1,
+    "status": "published",
+    "revision": 1
+  },
+  {
+    "id": "bromo",
+    "name": "Bromo Tengger Semeru",
+    "region": "Jawa Timur",
+    "category": "Alam",
+    "description": "Bentang pegunungan vulkanik dan lautan pasir menjadi ciri kawasan Bromo Tengger Semeru. Area ini mencakup kawasan konservasi dengan akses yang diatur pengelola.",
+    "highlights": [
+      "Lautan pasir",
+      "Lanskap vulkanik",
+      "Panorama pegunungan"
+    ],
+    "tip": "Status buka kawasan dapat berubah. Pastikan informasi resmi pengelola sebelum membuat perjalanan; katalog ini bukan informasi status buka langsung.",
+    "source": "https://www.indonesia.travel/id/id/destination/java/east-java/bromo-tengger-semeru-national-park",
+    "art": 2,
+    "status": "published",
+    "revision": 1
+  },
+  {
+    "id": "danau-toba",
+    "name": "Danau Toba",
+    "region": "Sumatera Utara",
+    "category": "Alam",
+    "description": "Danau vulkanik luas di Sumatera Utara, dengan Pulau Samosir dan budaya Batak sebagai bagian dari pengalaman menjelajah kawasan. Parapat merupakan salah satu pintu akses.",
+    "highlights": [
+      "Panorama danau",
+      "Pulau Samosir",
+      "Budaya Batak"
+    ],
+    "tip": "Sesuaikan waktu perjalanan darat dan penyeberangan. Cek jadwal kapal dari operator yang dipilih.",
+    "source": "https://www.indonesia.travel/gb/en/destination/sumatra/north-sumatra/lake-toba-the-wonder-of-the-lake-in-north-sumatra0",
+    "art": 3,
+    "status": "published",
+    "revision": 1
+  },
+  {
+    "id": "komodo",
+    "name": "Taman Nasional Komodo",
+    "region": "Nusa Tenggara Timur",
+    "category": "Bahari",
+    "description": "Kawasan Warisan Dunia UNESCO yang meliputi pulau-pulau, ekosistem laut, dan habitat komodo. Labuan Bajo menjadi salah satu basis perencanaan kunjungan kawasan.",
+    "highlights": [
+      "Kepulauan Komodo",
+      "Ekosistem pesisir",
+      "Warisan Dunia"
+    ],
+    "tip": "Ikuti ketentuan pengelola dan pendampingan petugas. Periksa izin, akses, dan operator perjalanan sebelum berangkat.",
+    "source": "https://whc.unesco.org/en/list/609/",
+    "art": 4,
+    "status": "published",
+    "revision": 1
+  },
+  {
+    "id": "prambanan",
+    "name": "Candi Prambanan",
+    "region": "Yogyakarta & Jawa Tengah",
+    "category": "Budaya",
+    "description": "Kompleks candi Hindu dengan menara-menara candi dan relief yang menjadi bagian dari lanskap budaya Jawa. Kompleks ini tercatat dalam daftar Warisan Dunia UNESCO.",
+    "highlights": [
+      "Menara candi",
+      "Relief dan sejarah",
+      "Warisan Dunia"
+    ],
+    "tip": "Jadwal pertunjukan dan tiket kawasan perlu dicek terpisah melalui pengelola.",
+    "source": "https://whc.unesco.org/en/list/642/",
+    "art": 5,
+    "status": "published",
+    "revision": 1
+  }
+]

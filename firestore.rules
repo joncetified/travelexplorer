@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function admin() { return request.auth != null && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.admin == true; }
+    function known(id) { return get(/databases/$(database)/documents/destinations/$(id)).data.status in ['published','archived']; }
+    function highlight(items, index) { return items.size() <= index || (items[index] is string && items[index].size() > 0 && items[index].size() <= 100); }
+    function destination(d) {
+      return d.keys().hasAll(['name','region','category','description','highlights','tip','source','art','status','revision','updatedAt'])
+        && d.keys().hasOnly(['name','region','category','description','highlights','tip','source','art','status','revision','updatedAt'])
+        && d.name is string && d.name.size() >= 3 && d.name.size() <= 100
+        && d.region is string && d.region.size() >= 2 && d.region.size() <= 100
+        && d.category in ['Alam','Budaya','Bahari']
+        && d.description is string && d.description.size() >= 20 && d.description.size() <= 3000
+        && d.tip is string && d.tip.size() >= 10 && d.tip.size() <= 1000
+        && d.source is string && d.source.size() <= 500 && d.source.matches('https://[^ /@]+(/[^ ]*)?')
+        && d.art is int && d.art >= 0 && d.art <= 5
+        && d.highlights is list && d.highlights.size() >= 1 && d.highlights.size() <= 3
+        && highlight(d.highlights,0) && highlight(d.highlights,1) && highlight(d.highlights,2)
+        && d.status in ['draft','published','archived'] && d.revision is int && d.updatedAt == request.time;
+    }
+    match /roles/{uid} {
+      allow get: if owner(uid);
+      allow list, write: if false;
+    }
+    match /destinations/{id} {
+      allow read: if resource.data.status in ['published','archived'] || admin();
+      allow create: if admin() && id.matches('[a-zA-Z0-9_-]{1,100}') && destination(request.resource.data)
+        && request.resource.data.revision == 1 && request.resource.data.status == 'draft';
+      allow update: if admin() && destination(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1
+        && (resource.data.status == 'draft' || request.resource.data.status != 'draft');
+      allow delete: if admin() && resource.data.status == 'draft';
+    }
+    function date(value) { return value.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])'); }
+    function validStop(s, trip) {
+      return s.keys().hasOnly(['destinationId','date','note'])
+        && known(s.destinationId) && date(s.date)
+        && s.date >= trip.startDate && s.date <= trip.endDate
+        && s.note is string && s.note.size() <= 300;
+    }
+    function stopAt(stops, index, trip) {
+      return stops.size() <= index || validStop(stops[index], trip);
+    }
+    function validTrip(d) {
+      return d.keys().hasAll(['title','startDate','endDate','note','revision','updatedAt','stops'])
+        && d.keys().hasOnly(['title','startDate','endDate','note','revision','updatedAt','stops'])
+        && d.title is string && d.title.size() >= 3 && d.title.size() <= 80
+        && date(d.startDate) && date(d.endDate) && d.startDate <= d.endDate
+        && d.note is string && d.note.size() <= 500 && d.revision is int
+        && d.updatedAt == request.time && d.stops is list && d.stops.size() <= 10
+        && stopAt(d.stops, 0, d)
+        && stopAt(d.stops, 1, d)
+        && stopAt(d.stops, 2, d)
+        && stopAt(d.stops, 3, d)
+        && stopAt(d.stops, 4, d)
+        && stopAt(d.stops, 5, d)
+        && stopAt(d.stops, 6, d)
+        && stopAt(d.stops, 7, d)
+        && stopAt(d.stops, 8, d)
+        && stopAt(d.stops, 9, d);
+    }
+    match /users/{uid}/favorites/{destinationId} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && known(destinationId)
+        && request.resource.data.keys().hasAll(['destinationId','createdAt'])
+        && request.resource.data.keys().hasOnly(['destinationId','createdAt'])
+        && request.resource.data.destinationId == destinationId
+        && request.resource.data.createdAt == request.time;
+    }
+    match /users/{uid}/trips/{tripId} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && validTrip(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if owner(uid) && validTrip(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+
